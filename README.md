@@ -8,7 +8,7 @@
 
 A revenue analytics dashboard for **Orbitly**, a fictional B2B SaaS company. It shows the numbers a founder or a finance team checks every month: MRR, ARR, churn, net revenue retention, ARPU, LTV, MRR movements and cohort retention, plus a searchable customer list.
 
-Everything runs in the browser. The data is generated from a fixed seed, so it is fictional but the same on every build, and every metric is computed from raw customer events rather than hard-coded.
+Everything runs in the browser. The demo data is generated from a fixed seed, so it is fictional but the same on every build, and every metric is computed from raw customer events rather than hard-coded.
 
 ### Features
 
@@ -18,6 +18,9 @@ Everything runs in the browser. The data is generated from a fixed seed, so it i
 - **Revenue by plan** donut and table.
 - **Cohort retention heatmap**: share of each signup month still paying N months later.
 - **Customer table** with search, plan and status filters, sortable columns and pagination.
+- **Default user profile**: you are signed in as a demo user (Alex Morgan, Head of Finance). Edit the name, email, role, company name and language from the account menu.
+- **Test mode**: turn it on to add, edit and delete customers, record upgrades, downgrades and cancellations, reset to the demo data or start from zero. The data is saved in your browser's `localStorage`, never sent anywhere, and every metric and chart is recalculated from it.
+- **Three languages**: English, Portuguese and Spanish, picked from the browser language or the switcher in the header. Numbers, currency, months and country names follow the chosen language.
 - Light and dark theme that follows the system setting and remembers your choice.
 - Keyboard and screen reader friendly: real buttons and tables, `aria-sort`, labelled controls, tooltips that also open on focus.
 - Static export, deployed to GitHub Pages by GitHub Actions on every push.
@@ -73,7 +76,10 @@ src/
     data.ts       seeded demo data generator
     metrics.ts    pure functions for every metric
     months.ts     month arithmetic and labels
-    format.ts     currency and percent formatting
+    format.ts     currency, percent and month formatting per language
+    i18n.ts       English, Portuguese and Spanish texts
+    workspace.ts  test mode: validation and browser storage
+    profile.ts    default user profile
 ```
 
 ### About
@@ -100,6 +106,9 @@ Tudo roda no navegador. Os dados são gerados a partir de uma semente fixa, ent�
 - **Receita por plano** em gráfico de rosca e tabela.
 - **Mapa de calor de retenção por coorte**: quanto de cada mês de cadastro continua pagando N meses depois.
 - **Tabela de clientes** com busca, filtros de plano e status, ordenação e paginação.
+- **Perfil de usuário padrão**: você entra como um usuário de demonstração (Alex Morgan, diretor financeiro). Nome, e-mail, cargo, nome da empresa e idioma podem ser editados pelo menu da conta.
+- **Modo teste**: ligue para adicionar, editar e excluir clientes, registrar upgrades, downgrades e cancelamentos, voltar aos dados de demonstração ou começar do zero. Os dados ficam salvos no `localStorage` do seu navegador, não são enviados para lugar nenhum, e todas as métricas e gráficos são recalculados a partir deles.
+- **Três idiomas**: inglês, português e espanhol, escolhidos pelo idioma do navegador ou pelo seletor no topo. Números, moeda, meses e nomes de países seguem o idioma escolhido.
 - Tema claro e escuro que segue o sistema e lembra a sua escolha.
 - Acessível por teclado e leitor de tela.
 - Exportação estática, publicada no GitHub Pages pelo GitHub Actions a cada push.
@@ -140,6 +149,9 @@ Todo funciona en el navegador. Los datos se generan a partir de una semilla fija
 - **Ingresos por plan** en gráfico de dona y tabla.
 - **Mapa de calor de retención por cohorte**: qué parte de cada mes de alta sigue pagando N meses después.
 - **Tabla de clientes** con búsqueda, filtros de plan y estado, ordenación y paginación.
+- **Perfil de usuario predeterminado**: entras como un usuario de demostración (Alex Morgan, director financiero). Nombre, correo, cargo, nombre de la empresa e idioma se editan desde el menú de la cuenta.
+- **Modo de prueba**: actívalo para agregar, editar y eliminar clientes, registrar mejoras de plan, reducciones y cancelaciones, volver a los datos de demostración o empezar desde cero. Los datos se guardan en el `localStorage` de tu navegador, nunca se envían a ningún lado, y todas las métricas y gráficos se recalculan a partir de ellos.
+- **Tres idiomas**: inglés, portugués y español, según el idioma del navegador o el selector de la parte superior. Números, moneda, meses y nombres de países siguen el idioma elegido.
 - Tema claro y oscuro que sigue al sistema y recuerda tu elección.
 - Accesible con teclado y lector de pantalla.
 - Exportación estática, publicada en GitHub Pages con GitHub Actions en cada push.
