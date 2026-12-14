@@ -80,7 +80,10 @@ export function Dashboard() {
             </div>
             {growthInRange !== null && (
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                <span className="font-medium text-emerald-600 dark:text-emerald-400">{growthInRange >= 0 ? "+" : ""}{percent(growthInRange)}</span> since {formatMonth(rangeStart.month)}
+                <span className="font-medium text-emerald-600 dark:text-emerald-400">
+                  {growthInRange >= 10 ? `${Math.round(growthInRange + 1)}×` : `${growthInRange >= 0 ? "+" : ""}${percent(growthInRange)}`}
+                </span>{" "}
+                since {formatMonth(rangeStart.month)}
               </p>
             )}
           </div>
