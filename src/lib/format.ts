@@ -10,6 +10,8 @@ export interface Formatters {
   /** Signed difference in percentage points, for example +1.3 pts. */
   points: (value: number) => string;
   integer: (value: number) => string;
+  /** Short money label for chart axes, for example $120K or $120 mil. */
+  axisMoney: (cents: number) => string;
   month: (month: MonthKey, withYear?: boolean) => string;
 }
 
@@ -19,6 +21,7 @@ export function createFormatters(lang: Lang): Formatters {
   const currency = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const compact = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 });
   const integer = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+  const compactNumber = new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 });
   const decimals = (digits: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
   const percent = (value: number, digits = 1) => `${decimals(digits).format(Number.isFinite(value) ? value * 100 : 0)}%`;
@@ -32,6 +35,7 @@ export function createFormatters(lang: Lang): Formatters {
     },
     points: (value) => `${value > 0 ? "+" : ""}${decimals(1).format(value * 100)} ${dict.kpi.points}`,
     integer: (value) => integer.format(value),
+    axisMoney: (cents) => `${cents < 0 ? "−" : ""}$${compactNumber.format(Math.abs(cents) / 100)}`,
     month: (month, withYear = true) => {
       const [y, m] = month.split("-").map(Number);
       const label = dict.months[m - 1];

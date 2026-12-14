@@ -198,7 +198,7 @@ const pt: Dictionary = {
     resetProfile: "Restaurar perfil padrão",
     signedInAs: "Conectado como",
   },
-  roles: { founder: "Fundador e CEO", finance: "Diretor financeiro", sales: "Líder de vendas", success: "Líder de sucesso do cliente" },
+  roles: { founder: "Fundador(a) e CEO", finance: "Diretor(a) financeiro(a)", sales: "Líder de vendas", success: "Líder de sucesso do cliente" },
   profile: {
     title: "Seu perfil",
     intro: "Esta é uma conta de demonstração. As alterações ficam salvas só neste navegador.",
@@ -349,7 +349,7 @@ const es: Dictionary = {
     resetProfile: "Restaurar perfil predeterminado",
     signedInAs: "Sesión iniciada como",
   },
-  roles: { founder: "Fundador y CEO", finance: "Director financiero", sales: "Líder de ventas", success: "Líder de éxito del cliente" },
+  roles: { founder: "Fundador(a) y CEO", finance: "Director(a) financiero(a)", sales: "Líder de ventas", success: "Líder de éxito del cliente" },
   profile: {
     title: "Tu perfil",
     intro: "Esta es una cuenta de demostración. Los cambios se guardan solo en este navegador.",
