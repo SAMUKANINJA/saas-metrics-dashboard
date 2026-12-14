@@ -17,8 +17,8 @@ export const PLAN_PRICE: Record<Plan, number> = {
 
 const PLAN_CHURN: Record<Plan, number> = { Starter: 0.045, Growth: 0.025, Scale: 0.012 };
 
-const PREFIX = ["Nova", "Blue", "Atlas", "Lumen", "Pixel", "Orbit", "Cedar", "Vertex", "Harbor", "Quartz", "Echo", "Solar", "Prism", "Maple", "Delta", "Nimbus", "Aurora", "Granite", "Swift", "Kite"];
-const SUFFIX = ["Labs", "Works", "Health", "Logistics", "Studio", "Analytics", "Foods", "Retail", "Finance", "Systems", "Media", "Cloud", "Learning", "Travel", "Energy"];
+const PREFIX = ["Nova", "Blue", "Atlas", "Lumen", "Pixel", "Orbit", "Cedar", "Vertex", "Harbor", "Quartz", "Echo", "Solar", "Prism", "Maple", "Delta", "Nimbus", "Aurora", "Granite", "Swift", "Kite", "Ember", "Juniper", "Northstar", "Sable", "Tidal", "Willow", "Copper", "Falcon", "Indigo", "Summit"];
+const SUFFIX = ["Labs", "Works", "Health", "Logistics", "Studio", "Analytics", "Foods", "Retail", "Finance", "Systems", "Media", "Cloud", "Learning", "Travel", "Energy", "Robotics", "Legal", "Dental", "Freight", "Security"];
 const COUNTRIES = ["Brazil", "United States", "Mexico", "Spain", "Argentina", "Portugal", "Colombia", "Chile", "Germany", "Canada"];
 
 function mulberry32(seed: number) {
@@ -51,7 +51,6 @@ export function generateCustomers(seed = 42): Customer[] {
       let name = "";
       do {
         name = `${PREFIX[Math.floor(rand() * PREFIX.length)]} ${SUFFIX[Math.floor(rand() * SUFFIX.length)]}`;
-        if (usedNames.has(name)) name += ` ${Math.floor(rand() * 90) + 10}`;
       } while (usedNames.has(name));
       usedNames.add(name);
 
