@@ -34,3 +34,8 @@ body {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* Set by the inline script until the saved language is applied. */
+html[data-pending] body {
+  visibility: hidden;
+}
