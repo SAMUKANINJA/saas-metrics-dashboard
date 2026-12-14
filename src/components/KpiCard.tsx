@@ -29,12 +29,12 @@ export function KpiCard({ label, value, icon: Icon, change, changeIsPoints, inve
 
   return (
     <article className="card relative flex flex-col gap-3 p-5">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-          <Icon className="size-4" aria-hidden />
-          <h3>{label}</h3>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+          <Icon className="size-4 shrink-0" aria-hidden />
+          <h3 className="truncate" title={label}>{label}</h3>
           <span className="group/tip relative">
-            <Info className="size-3.5 cursor-help opacity-60" aria-label={hint} tabIndex={0} />
+            <Info className="size-3.5 shrink-0 cursor-help opacity-60" aria-label={hint} tabIndex={0} />
             <span role="tooltip" className="pointer-events-none absolute bottom-6 left-1/2 z-10 w-56 -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-2 text-xs font-normal text-white opacity-0 shadow-lg transition-opacity group-hover/tip:opacity-100 group-focus-within/tip:opacity-100 dark:bg-slate-700">
               {hint}
             </span>
@@ -42,7 +42,7 @@ export function KpiCard({ label, value, icon: Icon, change, changeIsPoints, inve
         </div>
         <span
           className={clsx(
-            "tabular inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-medium",
+            "tabular inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium",
             flat
               ? "bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-400"
               : good

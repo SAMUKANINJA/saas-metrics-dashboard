@@ -24,7 +24,7 @@ export function MovementsChart({ data }: { data: MonthlyPoint[] }) {
         <ComposedChart data={rows} stackOffset="sign" margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
           <XAxis dataKey="month" tickFormatter={(m: string) => formatMonth(m)} {...axisProps} minTickGap={24} />
-          <YAxis tickFormatter={(v: number) => money(v, { compact: true })} {...axisProps} width={56} />
+          <YAxis tickFormatter={(v: number) => f.axisMoney(v)} {...axisProps} width={64} />
           <ReferenceLine y={0} stroke="var(--chart-text)" strokeOpacity={0.4} />
           <Tooltip {...tooltipStyle} labelFormatter={(m) => formatMonth(String(m))} formatter={(v, name) => [money(Math.abs(Number(v))), name]} />
           <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, paddingTop: 12 }} />

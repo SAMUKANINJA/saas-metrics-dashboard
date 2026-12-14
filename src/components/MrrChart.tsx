@@ -21,7 +21,7 @@ export function MrrChart({ data }: { data: MonthlyPoint[] }) {
           </defs>
           <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
           <XAxis dataKey="month" tickFormatter={(m: string) => formatMonth(m)} {...axisProps} minTickGap={24} />
-          <YAxis tickFormatter={(v: number) => money(v, { compact: true })} {...axisProps} width={56} />
+          <YAxis tickFormatter={(v: number) => f.axisMoney(v)} {...axisProps} width={64} />
           <Tooltip
             {...tooltipStyle}
             cursor={{ stroke: "#4a6cf0", strokeOpacity: 0.4 }}
