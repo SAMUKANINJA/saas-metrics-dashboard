@@ -2,13 +2,15 @@
 
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { MonthlyPoint } from "@/lib/types";
-import { formatMonth } from "@/lib/months";
-import { money } from "@/lib/format";
+import { useApp } from "./AppContext";
 import { axisProps, tooltipStyle } from "./chartTheme";
 
 export function MrrChart({ data }: { data: MonthlyPoint[] }) {
+  const { d, t, f } = useApp();
+  const money = f.money;
+  const formatMonth = f.month;
   return (
-    <div className="mt-4 h-72" role="img" aria-label={`MRR from ${money(data[0].mrr)} to ${money(data[data.length - 1].mrr)}`}>
+    <div className="mt-4 h-72" role="img" aria-label={t(d.charts.growthAria, { from: money(data[0].mrr), to: money(data[data.length - 1].mrr) })}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <defs>

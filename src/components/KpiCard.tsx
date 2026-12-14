@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { ArrowDownRight, ArrowUpRight, Info } from "lucide-react";
 import clsx from "clsx";
 import { Sparkline } from "./Sparkline";
+import { useApp } from "./AppContext";
 
 interface Props {
   label: string;
@@ -19,11 +20,12 @@ interface Props {
 }
 
 export function KpiCard({ label, value, icon: Icon, change, changeIsPoints, invertColors, spark, hint, changeLabel }: Props) {
+  const { d, f } = useApp();
   const up = change !== null && change > 0;
   const flat = change === null || Math.abs(change) < 0.0005;
   const good = invertColors ? !up : up;
   const changeText = changeLabel ?? (
-    change === null ? "n/a" : changeIsPoints ? `${change > 0 ? "+" : ""}${(change * 100).toFixed(1)} pts` : `${change > 0 ? "+" : ""}${(change * 100).toFixed(1)}%`);
+    change === null ? d.kpi.na : changeIsPoints ? f.points(change) : f.signedPercent(change));
 
   return (
     <article className="card relative flex flex-col gap-3 p-5">
@@ -47,7 +49,7 @@ export function KpiCard({ label, value, icon: Icon, change, changeIsPoints, inve
                 ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"
                 : "bg-rose-50 text-rose-700 dark:bg-rose-400/10 dark:text-rose-300",
           )}
-          title="Change from the previous month"
+          title={d.kpi.changeTitle}
         >
           {!flat && (up ? <ArrowUpRight className="size-3" aria-hidden /> : <ArrowDownRight className="size-3" aria-hidden />)}
           {changeText}
