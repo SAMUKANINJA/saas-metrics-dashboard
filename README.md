@@ -1,12 +1,16 @@
 # SaaS metrics dashboard
 
+[English](#english) · [Português](#português) · [Español](#español)
+
+## English
+
 **Live demo:** https://samukaninja.github.io/saas-metrics-dashboard/
 
 A revenue analytics dashboard for **Orbitly**, a fictional B2B SaaS company. It shows the numbers a founder or a finance team checks every month: MRR, ARR, churn, net revenue retention, ARPU, LTV, MRR movements and cohort retention, plus a searchable customer list.
 
 Everything runs in the browser. The data is generated from a fixed seed, so it is fictional but the same on every build, and every metric is computed from raw customer events rather than hard-coded.
 
-## Features
+### Features
 
 - **KPI cards** for MRR, ARR, active customers, net new MRR, customer churn, net revenue retention, ARPU and LTV, each with the change from the previous month and a sparkline.
 - **MRR growth** area chart with a 6 month, 12 month or all-time range.
@@ -18,7 +22,7 @@ Everything runs in the browser. The data is generated from a fixed seed, so it i
 - Keyboard and screen reader friendly: real buttons and tables, `aria-sort`, labelled controls, tooltips that also open on focus.
 - Static export, deployed to GitHub Pages by GitHub Actions on every push.
 
-## Tech
+### Tech
 
 | Area | Choice |
 | --- | --- |
@@ -30,7 +34,7 @@ Everything runs in the browser. The data is generated from a fixed seed, so it i
 | Tests | Vitest |
 | CI/CD | GitHub Actions + GitHub Pages |
 
-## How the metrics are calculated
+### How the metrics are calculated
 
 All values are in cents and computed in [`src/lib/metrics.ts`](src/lib/metrics.ts).
 
@@ -47,7 +51,7 @@ All values are in cents and computed in [`src/lib/metrics.ts`](src/lib/metrics.t
 
 The tests in [`src/lib/metrics.test.ts`](src/lib/metrics.test.ts) check these rules on a small hand-made fixture and check that the MRR bridge balances for every month of the generated data.
 
-## Run locally
+### Run locally
 
 Requires Node.js 20 or newer.
 
@@ -59,7 +63,7 @@ npm run lint     # type check
 npm run build    # static site in ./out
 ```
 
-## Project structure
+### Project structure
 
 ```
 src/
@@ -72,10 +76,90 @@ src/
     format.ts     currency and percent formatting
 ```
 
-## About
+### About
 
 Built by [Samuel Vieira](https://github.com/SAMUKANINJA), full stack developer focused on front-end. Most of my production work is private, so this repository is a public sample of how I structure a front-end project. Orbitly and its customers are fictional.
 
-## License
+### License
 
 MIT
+
+## Português
+
+**Demo no ar:** https://samukaninja.github.io/saas-metrics-dashboard/
+
+Painel de análise de receita da **Orbitly**, uma empresa SaaS B2B fictícia. Mostra os números que um fundador ou o time financeiro acompanha todo mês: MRR, ARR, churn, retenção líquida de receita (NRR), ARPU, LTV, movimentações de MRR e retenção por coorte, além de uma lista de clientes com busca.
+
+Tudo roda no navegador. Os dados são gerados a partir de uma semente fixa, então são fictícios mas iguais em todo build, e cada métrica é calculada a partir dos eventos brutos dos clientes, sem valores fixos no código.
+
+### Funcionalidades
+
+- **Cards de KPI** para MRR, ARR, clientes ativos, MRR líquido novo, churn de clientes, NRR, ARPU e LTV, cada um com a variação em relação ao mês anterior e um minigráfico.
+- **Gráfico de crescimento do MRR** com período de 6 meses, 12 meses ou todo o histórico.
+- **Movimentações de MRR**: receita nova, expansão, contração e churn por mês, com o MRR líquido novo como linha.
+- **Receita por plano** em gráfico de rosca e tabela.
+- **Mapa de calor de retenção por coorte**: quanto de cada mês de cadastro continua pagando N meses depois.
+- **Tabela de clientes** com busca, filtros de plano e status, ordenação e paginação.
+- Tema claro e escuro que segue o sistema e lembra a sua escolha.
+- Acessível por teclado e leitor de tela.
+- Exportação estática, publicada no GitHub Pages pelo GitHub Actions a cada push.
+
+### Tecnologias
+
+Next.js 16 (App Router, exportação estática), React 19, TypeScript (strict), Tailwind CSS 4, Recharts 3, Lucide, Vitest, GitHub Actions e GitHub Pages.
+
+### Como rodar localmente
+
+Precisa do Node.js 20 ou mais novo.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # testes unitários
+npm run lint     # checagem de tipos
+npm run build    # site estático em ./out
+```
+
+As regras de cada métrica estão em [`src/lib/metrics.ts`](src/lib/metrics.ts) e são testadas em [`src/lib/metrics.test.ts`](src/lib/metrics.test.ts), inclusive a conferência de que a ponte de MRR fecha em todos os meses.
+
+Feito por [Samuel Vieira](https://github.com/SAMUKANINJA), desenvolvedor full stack com foco em front-end. A Orbitly e seus clientes são fictícios. Licença MIT.
+
+## Español
+
+**Demo en línea:** https://samukaninja.github.io/saas-metrics-dashboard/
+
+Panel de análisis de ingresos de **Orbitly**, una empresa SaaS B2B ficticia. Muestra los números que un fundador o el equipo de finanzas revisa cada mes: MRR, ARR, churn, retención neta de ingresos (NRR), ARPU, LTV, movimientos de MRR y retención por cohorte, además de una lista de clientes con búsqueda.
+
+Todo funciona en el navegador. Los datos se generan a partir de una semilla fija, así que son ficticios pero iguales en cada build, y cada métrica se calcula a partir de los eventos de los clientes, sin valores fijos en el código.
+
+### Funcionalidades
+
+- **Tarjetas de KPI** para MRR, ARR, clientes activos, MRR neto nuevo, churn de clientes, NRR, ARPU y LTV, cada una con la variación respecto al mes anterior y un minigráfico.
+- **Gráfico de crecimiento del MRR** con rango de 6 meses, 12 meses o todo el historial.
+- **Movimientos de MRR**: ingresos nuevos, expansión, contracción y churn por mes, con el MRR neto nuevo como línea.
+- **Ingresos por plan** en gráfico de dona y tabla.
+- **Mapa de calor de retención por cohorte**: qué parte de cada mes de alta sigue pagando N meses después.
+- **Tabla de clientes** con búsqueda, filtros de plan y estado, ordenación y paginación.
+- Tema claro y oscuro que sigue al sistema y recuerda tu elección.
+- Accesible con teclado y lector de pantalla.
+- Exportación estática, publicada en GitHub Pages con GitHub Actions en cada push.
+
+### Tecnologías
+
+Next.js 16 (App Router, exportación estática), React 19, TypeScript (strict), Tailwind CSS 4, Recharts 3, Lucide, Vitest, GitHub Actions y GitHub Pages.
+
+### Cómo ejecutarlo localmente
+
+Requiere Node.js 20 o más reciente.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # pruebas unitarias
+npm run lint     # verificación de tipos
+npm run build    # sitio estático en ./out
+```
+
+Las reglas de cada métrica están en [`src/lib/metrics.ts`](src/lib/metrics.ts) y se prueban en [`src/lib/metrics.test.ts`](src/lib/metrics.test.ts), incluida la comprobación de que el puente de MRR cuadra en todos los meses.
+
+Hecho por [Samuel Vieira](https://github.com/SAMUKANINJA), desarrollador full stack enfocado en front-end. Orbitly y sus clientes son ficticios. Licencia MIT.
