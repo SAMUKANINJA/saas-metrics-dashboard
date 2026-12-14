@@ -12,9 +12,9 @@ import {
 import type { Customer } from "./types";
 
 const fixture: Customer[] = [
-  { id: "a", name: "A", country: "Brazil", plan: "Starter", signupMonth: "2026-01", events: [{ month: "2026-01", mrr: 100 }, { month: "2026-03", mrr: 150 }] },
-  { id: "b", name: "B", country: "Brazil", plan: "Growth", signupMonth: "2026-01", events: [{ month: "2026-01", mrr: 200 }, { month: "2026-02", mrr: 0 }] },
-  { id: "c", name: "C", country: "Spain", plan: "Scale", signupMonth: "2026-02", events: [{ month: "2026-02", mrr: 500 }, { month: "2026-03", mrr: 400 }] },
+  { id: "a", name: "A", country: "BR", plan: "Starter", signupMonth: "2026-01", events: [{ month: "2026-01", mrr: 100 }, { month: "2026-03", mrr: 150 }] },
+  { id: "b", name: "B", country: "BR", plan: "Growth", signupMonth: "2026-01", events: [{ month: "2026-01", mrr: 200 }, { month: "2026-02", mrr: 0 }] },
+  { id: "c", name: "C", country: "ES", plan: "Scale", signupMonth: "2026-02", events: [{ month: "2026-02", mrr: 500 }, { month: "2026-03", mrr: 400 }] },
 ];
 
 describe("mrrAt", () => {
