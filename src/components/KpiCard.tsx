@@ -14,14 +14,16 @@ interface Props {
   invertColors?: boolean;
   spark?: number[];
   hint: string;
+  /** Overrides the formatted change, for example a money difference. */
+  changeLabel?: string;
 }
 
-export function KpiCard({ label, value, icon: Icon, change, changeIsPoints, invertColors, spark, hint }: Props) {
+export function KpiCard({ label, value, icon: Icon, change, changeIsPoints, invertColors, spark, hint, changeLabel }: Props) {
   const up = change !== null && change > 0;
   const flat = change === null || Math.abs(change) < 0.0005;
   const good = invertColors ? !up : up;
-  const changeText =
-    change === null ? "n/a" : changeIsPoints ? `${change > 0 ? "+" : ""}${(change * 100).toFixed(1)} pts` : `${change > 0 ? "+" : ""}${(change * 100).toFixed(1)}%`;
+  const changeText = changeLabel ?? (
+    change === null ? "n/a" : changeIsPoints ? `${change > 0 ? "+" : ""}${(change * 100).toFixed(1)} pts` : `${change > 0 ? "+" : ""}${(change * 100).toFixed(1)}%`);
 
   return (
     <article className="card relative flex flex-col gap-3 p-5">
